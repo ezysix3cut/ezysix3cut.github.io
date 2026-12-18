@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任你漕_任你漕配送服务_任你漕同城出行</title>
+<meta name="description" content="任你漕是本地即时配送与同城出行服务品牌，提供同城快送、跑腿代办、生鲜到家与商户发货方案，覆盖城区网点，支持在线下单与实时轨迹查询。">
+<meta name="keywords" content="任你漕,任你漕配送,同城次日达,跑腿代办,生鲜配送">
+<meta name="author" content="任你漕">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="任你漕_任你漕配送服务_任你漕同城出行">
+<meta property="og:description" content="任你漕本地即时配送与同城出行服务品牌，覆盖同城快送、跑腿代办与商户发货方案。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f7b6c;
+  --brand-dark:#0a5a50;
+  --brand-light:#e6f4f1;
+  --accent:#e8833a;
+  --accent-soft:#fdf0e5;
+  --ink:#152b2a;
+  --ink-2:#3d5453;
+  --muted:#6b807f;
+  --line:#d7e4e2;
+  --bg:#f6faf9;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(15,60,55,.08);
+  --shadow-lg:0 14px 40px rgba(15,60,55,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem);}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.01em;}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);}
+h3{font-size:clamp(1.12rem,2vw,1.32rem);}
+p{margin:0 0 1em;}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-light);padding:.3em .9em;border-radius:999px;margin-bottom:1em;font-weight:600;
+}
+.section{padding:clamp(2.6rem,6vw,4.6rem) 0;}
+.section-head{max-width:760px;margin-bottom:clamp(1.6rem,3vw,2.4rem);}
+.section-head p{color:var(--ink-2);}
+.btn{
+  display:inline-flex;align-items:center;gap:.5em;padding:.72em 1.5em;border-radius:999px;
+  background:var(--brand);color:#fff;font-weight:600;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;font-size:.95rem;
+}
+.btn:hover,.btn:focus{background:var(--brand-dark);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow);}
+.btn-ghost{background:transparent;color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover{background:var(--brand-light);color:var(--brand-dark);border-color:var(--brand);}
+.btn-accent{background:var(--accent);}
+.btn-accent:hover{background:#d1722c;}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px;}
+.logo{font-size:1.3rem;font-weight:800;color:var(--brand-dark);letter-spacing:.04em;display:flex;align-items:center;gap:.4em;}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 0 4px rgba(232,131,58,.18);}
+.nav-menu{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0;}
+.nav-menu a{padding:.5em .8em;border-radius:8px;font-size:.94rem;color:var(--ink-2);font-weight:500;transition:background .15s,color .15s;}
+.nav-menu a:hover,.nav-menu a:focus{background:var(--brand-light);color:var(--brand-dark);}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);color:var(--brand-dark);
+  width:42px;height:42px;border-radius:10px;align-items:center;justify-content:center;cursor:pointer;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--brand-dark);position:relative;}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--brand-dark);transition:transform .2s;}
+.nav-toggle span::before{top:-6px;}
+.nav-toggle span::after{top:6px;}
+.nav-toggle[aria-expanded="true"] span{background:transparent;}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg);}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#0a5a50 0%,#0f7b6c 52%,#14967f 100%);color:#eaf7f4;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(232,131,58,.28),transparent 52%),
+             radial-gradient(circle at 8% 88%,rgba(255,255,255,.12),transparent 45%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding:clamp(2.8rem,7vw,5.2rem) 0;}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);color:#fff;margin-bottom:.5em;}
+.hero h1 em{font-style:normal;color:#ffd9b8;}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.1rem);color:#d6ece7;max-width:56ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6em;}
+.hero-actions .btn{background:#fff;color:var(--brand-dark);}
+.hero-actions .btn:hover{background:#ffd9b8;color:#5a3210;}
+.hero-actions .btn-ghost{background:transparent;color:#eaf7f4;border-color:rgba(255,255,255,.5);}
+.hero-actions .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2em;max-width:520px;}
+.hero-stats div{border-left:2px solid rgba(255,255,255,.35);padding-left:.9em;}
+.hero-stats strong{display:block;font-size:1.5rem;color:#fff;line-height:1.2;}
+.hero-stats span{font-size:.82rem;color:#bfe0d9;}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22);}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;}
+
+/* ---------- feature grid ---------- */
+.grid{display:grid;gap:clamp(1rem,2vw,1.6rem);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.2rem,2.4vw,1.8rem);box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#b9d9d2;}
+.card-icon{
+  width:46px;height:46px;border-radius:12px;background:var(--brand-light);color:var(--brand-dark);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.9em;
+}
+.card h3{margin-bottom:.35em;}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:0;}
+.card ul{margin:.7em 0 0;padding-left:1.1em;color:var(--ink-2);font-size:.92rem;}
+.card ul li{margin-bottom:.25em;}
+
+/* ---------- filter + search ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem;}
+.search-box{display:flex;align-items:center;gap:.5em;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45em .5em .45em 1em;flex:1 1 260px;max-width:420px;}
+.search-box input{border:none;outline:none;font:inherit;flex:1;background:transparent;color:var(--ink);padding:.3em 0;}
+.search-box input::placeholder{color:var(--muted);}
+.search-box button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.45em 1.1em;cursor:pointer;font-weight:600;transition:background .15s;}
+.search-box button:hover{background:var(--brand-dark);}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4em 1em;font-size:.88rem;cursor:pointer;font-family:inherit;transition:all .15s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark);}
+.tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.result-note{font-size:.88rem;color:var(--muted);margin-bottom:1rem;min-height:1.4em;}
+
+/* ---------- service cards ---------- */
+.service-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.service-card .thumb{position:relative;overflow:hidden;}
+.service-card .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease;}
+.service-card:hover .thumb img{transform:scale(1.06);}
+.service-card .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.4rem;flex:1;}
+.service-card .badge{
+  position:absolute;top:.8rem;left:.8rem;background:rgba(255,255,255,.92);color:var(--brand-dark);
+  font-size:.76rem;font-weight:700;padding:.25em .8em;border-radius:999px;letter-spacing:.04em;
+}
+.service-card h3{margin:0;font-size:1.08rem;}
+.service-card .meta{font-size:.84rem;color:var(--muted);}
+.service-card p{font-size:.93rem;color:var(--ink-2);margin:0;}
+.service-card .price{color:var(--accent);font-weight:800;font-size:1.05rem;}
+.card-actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.9rem;align-items:center;flex-wrap:wrap;}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35em;background:var(--brand-light);color:var(--brand-dark);
+  border:1px solid transparent;border-radius:999px;padding:.4em .9em;font-size:.85rem;cursor:pointer;
+  font-family:inherit;font-weight:600;transition:all .15s;
+}
+.icon-btn:hover{background:#cfe8e2;}
+.icon-btn.liked{background:var(--accent-soft);color:#b45d1a;border-color:#f3c9a5;}
+.icon-btn.saved{background:#e7f0ff;color:#2a5aa8;border-color:#bfd4f5;}
+.hidden{display:none !important;}
+
+/* ---------- flow / steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step;}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.2rem 1.3rem;box-shadow:var(--shadow);}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-16px;left:1.2rem;width:34px;height:34px;border-radius:50%;
+  background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;box-shadow:0 4px 12px rgba(15,123,108,.35);
+}
+.step h3{font-size:1.02rem;margin-bottom:.3em;}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+/* ---------- split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.split figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);}
+.split figure img{aspect-ratio:5/4;object-fit:cover;}
+.check-list{list-style:none;padding:0;margin:1.2em 0 0;}
+.check-list li{position:relative;padding-left:1.9em;margin-bottom:.7em;color:var(--ink-2);}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.35em;height:1.35em;border-radius:50%;
+  background:var(--brand-light);color:var(--brand-dark);font-size:.8rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+
+/* ---------- stats band ---------- */
+.band{
+  background:linear-gradient(135deg,#0a5a50,#14967f);color:#eaf7f4;border-radius:20px;
+  padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;
+}
+.band strong{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);color:#fff;line-height:1.2;}
+.band span{font-size:.88rem;color:#bfe0d9;}
+
+/* ---------- news ---------- */
+.news-item{
+  display:grid;grid-template-columns:96px 1fr auto;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;box-shadow:var(--shadow);
+  transition:transform .18s,border-color .18s;
+}
+.news-item:hover{transform:translateX(4px);border-color:#b9d9d2;}
+.news-item time{font-size:.8rem;color:var(--muted);letter-spacing:.02em;}
+.news-item h3{font-size:1rem;margin:0 0 .2em;}
+.news-item p{font-size:.88rem;color:var(--ink-2);margin:0;}
+.news-tag{font-size:.76rem;background:var(--accent-soft);color:#b45d1a;padding:.2em .7em;border-radius:999px;font-weight:700;white-space:nowrap;}
+
+/* ---------- faq ---------- */
+.faq-list{display:grid;gap:.8rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;font:inherit;font-weight:600;color:var(--ink);
+  padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .chev{color:var(--brand);font-size:1.1rem;transition:transform .22s ease;flex:none;}
+.faq-q[aria-expanded="true"] .chev{transform:rotate(45deg);}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;color:var(--ink-2);font-size:.94rem;}
+.faq-a.open{max-height:400px;padding:0 1.2rem 1.1rem;}
+
+/* ---------- contact / footer ---------- */
+.contact-card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(1.6rem,3vw,2.4rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;box-shadow:var(--shadow-lg);
+}
+.field{margin-bottom:1rem;}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:.35em;color:var(--ink-2);}
+.field input,.field textarea{
+  width:100%;font:inherit;padding:.7em .9em;border:1px solid var(--line);border-radius:10px;background:#fbfefe;color:var(--ink);
+  transition:border-color .15s,box-shadow .15s;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,123,108,.15);}
+.form-note{font-size:.84rem;color:var(--muted);}
+.contact-info{background:var(--brand-light);border-radius:16px;padding:1.4rem;}
+.contact-info h3{margin-top:0;font-size:1.05rem;}
+.contact-info dl{margin:0;font-size:.92rem;}
+.contact-info dt{font-weight:700;color:var(--brand-dark);margin-top:.8em;}
+.contact-info dd{margin:0;color:var(--ink-2);}
+
+.site-footer{background:#0d2b28;color:#b9d6d1;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;margin-top:clamp(2rem,5vw,3.6rem);}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:#fff;font-size:.96rem;margin:0 0 .8em;letter-spacing:.04em;}
+.site-footer ul{list-style:none;padding:0;margin:0;font-size:.9rem;}
+.site-footer li{margin-bottom:.5em;}
+.site-footer a{color:#b9d6d1;}
+.site-footer a:hover{color:#ffd9b8;}
+.footer-brand .logo{color:#fff;margin-bottom:.6em;}
+.footer-brand p{font-size:.9rem;color:#9dc0ba;max-width:34ch;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#8fb4ae;}
+
+/* ---------- toast / back top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#0d2b28;color:#fff;padding:.7em 1.3em;border-radius:999px;font-size:.9rem;z-index:99;
+  transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 22px rgba(15,123,108,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);gap:1.6rem;}
+  .band{grid-template-columns:repeat(2,1fr);gap:1.6rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-inner{grid-template-columns:1fr;gap:2rem;}
+  .hero-figure{max-width:560px;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex;}
+  .nav-menu{
+    position:absolute;left:0;right:0;top:64px;background:#fff;flex-direction:column;align-items:stretch;
+    padding:.6rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);
+    display:none;gap:.1rem;
+  }
+  .nav-menu.open{display:flex;}
+  .nav-menu a{padding:.75em 1em;border-radius:8px;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .contact-card{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .news-item{grid-template-columns:1fr;gap:.3rem;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:.6rem;}
+  .hero-stats strong{font-size:1.2rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+  .band{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:1fr;gap:.8rem;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="任你漕 首页"><span class="dot" aria-hidden="true"></span>任你漕</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="展开或收起导航菜单">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#services">服务项目</a></li>
+        <li><a href="#how">下单流程</a></li>
+        <li><a href="#merchant">商户合作</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">本地即时配送 · 同城出行</span>
+        <h1 id="heroTitle">任你漕，让同城每一程都<em>准时抵达</em></h1>
+        <p class="hero-lead">任你漕深耕城区即时配送与同城出行场景，提供同城快送、跑腿代办、生鲜到家与商户发货等一站式服务。线上下单即时响应，骑手与司机实时在线，全程轨迹可查，助你把时间和距离交给专业的人。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#services">查看服务项目</a>
+          <a class="btn btn-ghost" href="#contact">获取合作方案</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>38 分钟</strong><span>城区平均送达时长</span></div>
+          <div><strong>120+</strong><span>覆盖社区与商圈</span></div>
+          <div><strong>99.2%</strong><span>订单准时履约率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80" width="900" height="675" loading="eager" alt="任你漕骑手在城市街道骑行，进行同城即时配送">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 服务能力 -->
+  <section class="section" id="services" aria-labelledby="servicesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">服务项目</span>
+        <h2 id="servicesTitle">任你漕核心服务：从一件包裹到一日三餐</h2>
+        <p>围绕同城生活高频场景，任你漕建立了覆盖即时快送、跑腿代办、生鲜到家与商户发货的服务矩阵。无论你需要的是文件半小时内送达，还是门店批量订单统一发出，都能在任你漕找到匹配方案。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="serviceSearch" placeholder="搜索服务项目，如：快送、生鲜、发票" aria-label="搜索服务项目">
+          <button type="button" id="searchBtn">筛选</button>
+        </div>
+        <div class="tags" role="group" aria-label="服务标签筛选">
+          <button class="tag" data-filter="all" aria-pressed="true" type="button">全部</button>
+          <button class="tag" data-filter="express" aria-pressed="false" type="button">即时快送</button>
+          <button class="tag" data-filter="errand" aria-pressed="false" type="button">跑腿代办</button>
+          <button class="tag" data-filter="fresh" aria-pressed="false" type="button">生鲜到家</button>
+          <button class="tag" data-filter="merchant" aria-pressed="false" type="button">商户发货</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" role="status" aria-live="polite">当前展示全部服务项目。</p>
+
+      <div class="grid grid-3" id="serviceGrid">
+        <article class="service-card" data-cat="express" data-keywords="快送 文件 半小时 同城 加急">
+          <div class="thumb">
+            <span class="badge">极速直达</span>
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" width="800" height="500" loading="lazy" alt="任你漕骑手交接文件快件，进行同城即时快送">
+          </div>
+          <div class="body">
+            <h3>同城即时快送</h3>
+            <p class="meta">文件 · 证件 · 样品 · 小型包裹</p>
+            <p>城区核心范围支持三十分钟左右送达，骑手取件后即刻出发，途中可通过订单页查看实时位置。适合合同签署、样品递送、证件代办等对时效要求高的场景。</p>
+            <p class="price">起步 12 元起</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="86">👍 有用 <span>86</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card" data-cat="errand" data-keywords="跑腿 代办 代买 排队 取送">
+          <div class="thumb">
+            <span class="badge">生活帮手</span>
+            <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=800&q=80" width="800" height="500" loading="lazy" alt="任你漕跑腿骑手在商圈排队代办事务">
+          </div>
+          <div class="body">
+            <h3>跑腿代办服务</h3>
+            <p class="meta">代买 · 代取 · 代排队 · 代送</p>
+            <p>把琐碎事务交给任你漕跑腿专员：医院取号、餐厅取餐、商场代购、政务大厅代排队，均可按单结算。下单时备注事项与时限，专员接单后主动回传进度。</p>
+            <p class="price">按时长计费 8 元/15 分钟</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="54">👍 有用 <span>54</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card" data-cat="fresh" data-keywords="生鲜 蔬菜 水果 到家 冷链">
+          <div class="thumb">
+            <span class="badge">当日鲜达</span>
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80" width="800" height="500" loading="lazy" alt="任你漕生鲜配送箱内的蔬菜水果，用于生鲜到家服务">
+          </div>
+          <div class="body">
+            <h3>生鲜到家配送</h3>
+            <p class="meta">蔬果 · 肉禽 · 水产 · 乳品</p>
+            <p>与本地农贸基地及商超联合，早晚两班集中配送。采用保温箱与冰袋分区装载，减少颠簸挤压；下单可指定送达时段，家中无人也能放置于指定收货点。</p>
+            <p class="price">满 59 元免配送费</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="128">👍 有用 <span>128</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card" data-cat="merchant" data-keywords="商户 发货 批量 门店 电商">
+          <div class="thumb">
+            <span class="badge">商户专享</span>
+            <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80" width="800" height="500" loading="lazy" alt="任你漕商户配送仓库内整齐堆放的待发包裹">
+          </div>
+          <div class="body">
+            <h3>商户发货方案</h3>
+            <p class="meta">批量取件 · 定时揽收 · 对账月结</p>
+            <p>面向餐饮门店、社区超市与线上店铺，提供固定时段上门揽收。支持批量下单与地址簿管理，异常件实时提醒，月度账单清晰可核，帮助商户降低自建配送的固定成本。</p>
+            <p class="price">单票低至 5.5 元</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="37">👍 有用 <span>37</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card" data-cat="express" data-keywords="药品 处方 应急 夜间 快送">
+          <div class="thumb">
+            <span class="badge">夜间应急</span>
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" width="800" height="500" loading="lazy" alt="任你漕夜间药品应急配送，骑手取药准备出发">
+          </div>
+          <div class="body">
+            <h3>药品与应急用品快送</h3>
+            <p class="meta">常用药 · 护理用品 · 母婴应急</p>
+            <p>夜间与突发需求同样有专人响应。任你漕与连锁药房协作，用户在线提交需求后由药房配药，骑手直送上门，全程保持药品包装完整，不做拆封处理。</p>
+            <p class="price">夜间服务 15 元起</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="71">👍 有用 <span>71</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card" data-cat="errand" data-keywords="代驾 出行 同城 接驳 司机">
+          <div class="thumb">
+            <span class="badge">同城出行</span>
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80" width="800" height="500" loading="lazy" alt="任你漕同城出行车辆在城市道路上行驶">
+          </div>
+          <div class="body">
+            <h3>同城出行与接驳</h3>
+            <p class="meta">短途接驳 · 代驾 · 拼程</p>
+            <p>覆盖城区主要交通枢纽与商圈，提供机场、车站接驳与短途拼程。司机均经过背景核验与线路培训，行程前后均可在应用内查看里程与费用明细。</p>
+            <p class="price">按里程计价 2.6 元/公里</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="45">👍 有用 <span>45</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="section" id="how" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);" aria-labelledby="howTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">下单流程</span>
+        <h2 id="howTitle">四步完成任你漕下单，全程看得见</h2>
+        <p>任你漕的产品设计以“少步骤、可预期”为原则。用户只需完成简单的信息填写，后台会依据距离、路况与运力自动匹配最快的一线人员。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>填写需求</h3>
+          <p>选择服务类型，填写取件与送达地址、时间要求与备注说明，系统自动估算里程与费用。</p>
+        </div>
+        <div class="step">
+          <h3>在线支付</h3>
+          <p>确认订单后即可支付，支持余额、快捷支付与商户月结三种方式，费用明细逐项列示。</p>
+        </div>
+        <div class="step">
+          <h3>骑手接单</h3>
+          <p>就近骑手接单后立即取件，取件照片回传，用户可在订单页查看实时轨迹与预计到达时间。</p>
+        </div>
+        <div class="step">
+          <h3>签收评价</h3>
+          <p>签收后完成订单，可对时效、包装与服务态度作出评价，评价结果直接进入骑手考核体系。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商户合作 -->
+  <section class="section" id="merchant" aria-labelledby="merchantTitle">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">商户合作</span>
+        <h2 id="merchantTitle">让商户的每一单都少等待一小时</h2>
+        <p>连锁门店、社区超市、鲜花烘焙与本地生活商家，是任你漕最主要的合作伙伴。我们把分散的即时订单与固定班次的批量取件组合成一套运力方案，既保证高峰时段的响应速度，也让低峰期资源不闲置。</p>
+        <ul class="check-list">
+          <li>固定时段上门揽收，减少门店人员交接等待；</li>
+          <li>批量下单与统一地址簿，一店多址管理更清晰；</li>
+          <li>异常件实时推送，超时未取自动调度备选运力；</li>
+          <li>月度对账单与明细导出，方便财务核对；</li>
+          <li>专属运营对接，从签约到跑顺全程协助。</li>
+        </ul>
+        <div class="hero-actions" style="margin-top:1.4rem;">
+          <a class="btn" href="#contact">申请商户入驻</a>
+          <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制本页链接</button>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" width="900" height="720" loading="lazy" alt="任你漕合作商户在门店内打包商品并交接给配送骑手">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 运力数据 -->
+  <section class="section" aria-labelledby="bandTitle" style="padding-top:0;">
+    <div class="container">
+      <h2 id="bandTitle" class="eyebrow" style="background:transparent;padding:0;letter-spacing:.14em;">运力与口碑</h2>
+      <div class="band">
+        <div><strong>4,200+</strong><span>在册认证骑手与司机</span></div>
+        <div><strong>26 万</strong><span>月度完成订单量</span></div>
+        <div><strong>4.8 / 5</strong><span>用户综合评分</span></div>
+        <div><strong>15 分钟</strong><span>平均运力响应时间</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态资讯 -->
+  <section class="section" id="news" aria-labelledby="newsTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">动态资讯</span>
+        <h2 id="newsTitle">任你漕近期动态与服务更新</h2>
+        <p>这里汇总任你漕在运力建设、服务规则与商户合作方面的最新进展，帮助你第一时间了解可用的配送资源与政策变化。</p>
+      </div>
+      <div class="grid" style="gap:.9rem;">
+        <article class="news-item">
+          <time datetime="2026-11-28">2026-11-28</time>
+          <div>
+            <h3>任你漕新增城东片区夜间运力班次</h3>
+            <p>针对晚间订单增长，城东片区新增夜间驻点班次，夜间药品与生鲜应急需求响应更快，平均等待时间下降约 9 分钟。</p>
+          </div>
+          <span class="news-tag">运力更新</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-16">2026-11-16</time>
+          <div>
+            <h3>生鲜到家推出预约时段配送</h3>
+            <p>生鲜到家服务上线预约时段功能，用户可在下单时选择早间或傍晚收货，减少家中无人导致的二次配送。</p>
+          </div>
+          <span class="news-tag">服务升级</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-30">2026-10-30</time>
+          <div>
+            <h3>商户月结对账功能开放批量导出</h3>
+            <p>商户后台新增对账单批量导出能力，支持按门店、按月份筛选，财务核对流程进一步简化。</p>
+          </div>
+          <span class="news-tag">商户功能</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-12">2026-10-12</time>
+          <div>
+            <h3>骑手安全培训季度考核机制启动</h3>
+            <p>任你漕启动骑手安全培训季度考核，覆盖交通规则、雨天骑行与货物固定等内容，考核结果与接单优先级挂钩。</p>
+          </div>
+          <span class="news-tag">平台治理</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 为什么选择 -->
+  <section class="section" aria-labelledby="whyTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">为什么选择任你漕</span>
+        <h2 id="whyTitle">时效之外，我们更在意每一次交付的确定性</h2>
+        <p>即时配送的价值不只是快，而是可预期。任你漕从运力调度、包装标准到售后处理，建立了完整的履约闭环，让用户和商户都能明确知道“什么时候到、出了问题怎么办”。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">⏱</div>
+          <h3>时效可预期</h3>
+          <p>系统基于历史路况与实时运力动态估算到达时间，一旦出现延误，页面会即时提示并给出新的预计送达时间。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🛡</div>
+          <h3>物品更安心</h3>
+          <p>取件与签收均需拍照留存，贵重物品可选择加密交接方式。生鲜类商品使用分温区保温装载，减少品质波动。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🎧</div>
+          <h3>服务有人管</h3>
+          <p>平台设有专门的订单协调岗，遇到超时、破损或信息有误的情况，可直接提交工单，由人工介入跟进处理。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">📍</div>
+          <h3>轨迹全透明</h3>
+          <p>从取件到送达，每个节点都有时间戳记录。商户可在后台批量查看在途订单，用户端同步显示骑手实时位置。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">💬</div>
+          <h3>沟通更顺畅</h3>
+          <p>订单页内置沟通入口，支持文字与快捷短语。骑手抵达前会主动提示，无需反复核对地址与收货时间。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">📊</div>
+          <h3>数据能复盘</h3>
+          <p>商户可查看履约率、平均时长与差评分布，按门店和时段找出瓶颈，把配送数据变成经营决策的依据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于任你漕的常见疑问</h2>
+        <p>以下是用户与商户在下单和合作过程中问得最多的几个问题，点击展开查看解答。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">任你漕的配送范围覆盖哪些区域？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>目前任你漕覆盖城区主要社区、商圈与产业园区，共 120 余个服务网格。下单时输入地址即可查看是否在配送范围内，超出范围会提示最近的服务网点与可选的预约时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">文件或贵重物品如何保障安全？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>文件类快件在取件时需拍照确认封装状态，送达时由收件人核对姓名或验证码签收。贵重物品建议选择专人直送，中途不做合并派送，减少流转环节。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">遇到超时或商品破损怎么处理？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可在订单页提交异常工单，附上照片与说明。平台协调岗会在规定时间内响应，核实后按规则进行赔付或重新配送，处理进度可在工单中实时查看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">商户合作需要满足什么条件？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>具备固定经营场所的本地商户均可申请，包括餐饮门店、社区超市、鲜花烘焙与线上店铺。签约后由专属运营协助完成地址录入、时段设置与首批订单试跑。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">任你漕的同城出行与普通网约车有何区别？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>任你漕的同城出行更侧重短途接驳与拼程场景，例如车站到社区、商圈到园区，定价按里程清晰列示。司机经过背景核验，行程前后均可查询里程与费用明细。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="section" id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">联系我们</span>
+        <h2 id="contactTitle">告诉我们你的需求，任你漕为你安排运力</h2>
+        <p>无论是一次性的同城快送，还是长期的商户配送合作，都可以先留下信息。运营人员会结合你的地址、时段与订单量，给出可执行的方案建议。</p>
+      </div>
+      <div class="contact-card">
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">称呼</label>
+            <input id="name" name="name" type="text" placeholder="请输入您的姓名或门店名称" required>
+          </div>
+          <div class="field">
+            <label for="phone">联系方式</label>
+            <input id="phone" name="phone" type="tel" placeholder="手机号或固定电话" required>
+          </div>
+          <div class="field">
+            <label for="topic">需求类型</label>
+            <input id="topic" name="topic" type="text" placeholder="例如：同城快送、生鲜到家、商户发货">
+          </div>
+          <div class="field">
+            <label for="msg">补充说明</label>
+            <textarea id="msg" name="msg" rows="4" placeholder="请描述取送地址、时段要求或订单量，便于我们更快匹配方案"></textarea>
+          </div>
+          <button class="btn btn-accent" type="submit">提交需求</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite">提交后我们将尽快与你联系，信息仅用于服务沟通。</p>
+        </form>
+        <aside class="contact-info">
+          <h3>任你漕服务窗口</h3>
+          <dl>
+            <dt>服务时间</dt>
+            <dd>每日 07:00 — 23:30，夜间应急另设专线</dd>
+            <dt>商户合作</dt>
+            <dd>支持按季度签订运力协议，提供试运行期</dd>
+            <dt>骑手加入</dt>
+            <dd>需完成身份核验、安全培训与装备确认</dd>
+            <dt>服务承诺</dt>
+            <dd>订单全程留痕，异常情况人工跟进到底</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="页脚">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="dot" aria-hidden="true"></span>任你漕</div>
+        <p>任你漕，专注本地即时配送与同城出行，让每一次取送与出行都有明确的时间答案。</p>
+      </div>
+      <div>
+        <h4>服务项目</h4>
+        <ul>
+          <li><a href="#services">同城即时快送</a></li>
+          <li><a href="#services">跑腿代办服务</a></li>
+          <li><a href="#services">生鲜到家配送</a></li>
+          <li><a href="#services">商户发货方案</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#how">下单流程</a></li>
+          <li><a href="#merchant">商户合作</a></li>
+          <li><a href="#news">动态资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于任你漕</h4>
+        <ul>
+          <li><a href="#contact">联系我们</a></li>
+          <li><a href="#top">返回首页</a></li>
+          <li><a href="#faq">服务规则说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 任你漕 版权所有</span>
+      <span>任你漕配送 · 同城即时送达 · 本地生活服务</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "任你漕",
+  "description": "任你漕是本地即时配送与同城出行服务品牌，提供同城快送、跑腿代办、生鲜到家与商户发货方案。",
+  "areaServed": {
+    "@type": "Place",
+    "name": "城区及周边社区商圈"
+  },
+  "serviceType": ["同城即时快送", "跑腿代办", "生鲜到家配送", "商户发货", "同城出行接驳"],
+  "url": "https://www.rennicor.example/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "任你漕",
+  "inLanguage": "zh-CN",
+  "description": "任你漕品牌官方网站，介绍同城即时配送、跑腿代办、生鲜到家与商户合作方案。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "任你漕"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function(){
+    var open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navMenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 搜索 + 标签筛选 ---------- */
+  var serviceGrid = document.getElementById('serviceGrid');
+  var cards = Array.prototype.slice.call(serviceGrid.querySelectorAll('.service-card'));
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var searchInput = document.getElementById('serviceSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var resultNote = document.getElementById('resultNote');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+      var catOk = (activeCat === 'all') || (cat === activeCat);
+      var qOk = (!q) || text.indexOf(q) !== -1;
+      if(catOk && qOk){
+        card.classList.remove('hidden');
+        shown++;
+      }else{
+        card.classList.add('hidden');
+      }
+    });
+    if(shown === 0){
+      resultNote.textContent = '没有找到匹配的服务项目，请更换关键词或切换标签试试。';
+    }else if(q){
+      resultNote.textContent = '已为你筛选出 ' + shown + ' 条与“' + searchInput.value.trim() + '”相关的服务项目。';
+    }else{
+      resultNote.textContent = '当前展示 ' + shown + ' 条服务项目。';
+    }
+  }
+
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
+      tag.setAttribute('aria-pressed','true');
+      activeCat = tag.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选服务项目');
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numSpan = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('liked');
+      numSpan.textContent = liked ? (base + 1) : base;
+      if(liked){ showToast('已为该服务点赞'); }
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* ---------- 复制链接 ---------- */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('请手动复制地址栏中的链接');
+    }
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if(expanded){
+        panel.classList.remove('open');
+      }else{
+        panel.classList.add('open');
+      }
+    });
+  });
+
+  /* ---------- 表单 ---------- */
+  var form = document.getElementById('contactForm');
+  var formNote = document.getElementById('formNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    if(!name || !phone){
+      formNote.textContent = '请填写称呼与联系方式，方便我们与你取得联系。';
+      formNote.style.color = '#b45d1a';
+      return;
+    }
+    formNote.style.color = '';
+    formNote.textContent = '需求已提交，任你漕运营人员会尽快与 ' + name + ' 联系。';
+    showToast('需求提交成功，感谢你的信任');
+    form.reset();
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+  </html>
